@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import StandbyScreen from './components/StandbyScreen';
-import QREntryScreen from './components/QREntryScreen';
 import CanopyOpeningScreen from './components/CanopyOpeningScreen';
 import UserEntryScreen from './components/UserEntryScreen';
 import ControlModeScreen from './components/ControlModeScreen';
@@ -10,7 +9,6 @@ import ExitScreen from './components/ExitScreen';
 
 export type AppScreen =
   | 'standby'
-  | 'qr-entry'
   | 'canopy-opening'
   | 'user-entry'
   | 'control-mode'
@@ -59,10 +57,7 @@ export default function App() {
       {/* iPhone 17 Pro Max: 430×932px */}
       <div className="w-full h-full max-w-[430px] max-h-[932px] bg-white overflow-hidden relative shadow-2xl">
         {currentScreen === 'standby' && (
-          <StandbyScreen onNext={() => setCurrentScreen('qr-entry')} />
-        )}
-        {currentScreen === 'qr-entry' && (
-          <QREntryScreen onNext={() => setCurrentScreen('canopy-opening')} />
+          <StandbyScreen onNext={() => setCurrentScreen('canopy-opening')} />
         )}
         {currentScreen === 'canopy-opening' && (
           <CanopyOpeningScreen onNext={() => setCurrentScreen('user-entry')} />
